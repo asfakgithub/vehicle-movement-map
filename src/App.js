@@ -1,23 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import MapView from "./components/MapView/MapView";
+import Controls from "./components/Controls";
+import "./App.css";
 
 function App() {
+  const [isPlaying, setIsPlaying] = useState(false);
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+      <header className="app-header">
+        <h1>🚗 Vehicle Movement on Map</h1>
+        <p>Simulating live GPS movement using dummy route data</p>
       </header>
+
+      <Controls isPlaying={isPlaying} setIsPlaying={setIsPlaying} />
+      <MapView isPlaying={isPlaying} />
     </div>
   );
 }
