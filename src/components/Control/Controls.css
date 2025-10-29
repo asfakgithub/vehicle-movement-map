@@ -1,0 +1,48 @@
+.controls-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+button {
+  padding: 10px 22px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+  color: white;
+  font-weight: 500;
+}
+
+.play-btn {
+  background-color: #28a745;
+}
+
+.play-btn:hover {
+  background-color: #218838;
+}
+
+.pause-btn {
+  background-color: #dc3545;
+}
+
+.pause-btn:hover {
+  background-color: #c82333;
+}
+
+.restart-btn {
+  background-color: #ffc107;
+  color: #222;
+}
+
+.restart-btn:hover {
+  background-color: #e0a800;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

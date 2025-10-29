@@ -18,9 +18,10 @@ const endIcon = new L.Icon({
   iconAnchor: [17, 35],
 });
 
-const MapView = ({ isPlaying }) => {
+const MapView = ({ isPlaying, restartSignal }) => {
   const [route, setRoute] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  
   const intervalRef = useRef(null);
 
   // Fetch dummy route
@@ -47,6 +48,13 @@ const MapView = ({ isPlaying }) => {
     return () => clearInterval(intervalRef.current);
   }, [isPlaying, route]);
 
+  // Handle restart
+  useEffect(() => {
+    if (restartSignal > 0) {
+      setCurrentIndex(0);
+    }
+  }, [restartSignal]);
+
   if (route.length === 0) return <p>Loading map...</p>;
 
   const position = [route[currentIndex].latitude, route[currentIndex].longitude];
@@ -56,9 +64,10 @@ const MapView = ({ isPlaying }) => {
   ];
   const traveledPath = route.slice(0, currentIndex + 1).map((p) => [p.latitude, p.longitude]);
 
+  
   return (
   <div style={{ position: "relative", width: "100%", height: "80vh" }}>
-    {/* 🧭 Top-Right Status */}
+    {/*  Top-Right Status */}
     <div className="status-box">
       <div className="status-item">
         <span className="label">Point:</span>
